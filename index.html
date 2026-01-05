@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regards Brand – Campaign Structure & Performance Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #718096;
+            font-size: 18px;
+        }
+        
+        .header .brand {
+            color: #667eea;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* Budget Overview (from index 3) */
+        .budget-overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .budget-item .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .budget-item .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        /* Campaign Structure Section (from index 3) */
+        .campaign-structure {
+            margin-bottom: 50px;
+        }
+        
+        .structure-title {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .structure-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 3px;
+        }
+        
+        .ad-groups {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .ad-group {
+            border: 3px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+        
+        .ad-group:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .ad-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .ad-group-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .ad-group-budget {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .ad-group-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .keywords-preview {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .keywords-preview strong {
+            color: #2d3748;
+        }
+        
+        /* KPI Grid (from index 4) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .kpi-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .kpi-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .kpi-subvalue {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Performance Sections (from index 4) */
+        .performance-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 3px;
+        }
+        
+        .chart-container {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .progress-bars {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .progress-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-label {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .progress-value {
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+        
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .target-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .target-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+        }
+        
+        .target-header {
+            font-size: 18px;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .target-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .target-stats {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .target-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .target-stat:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .stat-value {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .optimization-timeline {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .timeline {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .timeline-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .timeline-desc {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+        
+        .color-exact { background: #48bb78; }
+        .color-phrase { background: #4299e1; }
+        .color-broad { background: #ed8936; }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .assignment-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 16px;
+        }
+        
+        .assignment-info strong {
+            color: #2d3748;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .kpi-grid, .budget-overview, .targets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ad-group-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="assignment-info">
+            <p><strong>Student Name:</strong> Abdul Rehman Lodhi</p>
+            <p><strong>Trainer Name:</strong> Waqas Riaz Arain</p>
+            <p><strong>Course:</strong> Digital Marketing - Final Assignment</p>
+        </div>
+        
+        <div class="header">
+            <h1>Regards Brand – Google Ads Campaign</h1>
+            <div class="subtitle">Campaign Structure & Month 1 Performance Dashboard</div>
+            <div class="brand">Regards Brand – Hand Embroidered Fashion (@regards_brand)</div>
+        </div>
+        
+        <!-- Budget Overview from index 3 -->
+        <div class="budget-overview">
+            <div class="budget-item">
+                <div class="label">Daily Budget</div>
+                <div class="value">PKR 2,000</div>
+            </div>
+            <div class="budget-item">
+                <div class="label">Monthly Budget</div>
+                <div class="value">PKR 60,000</div>
+            </div>
+            <div class="budget-item">
+                <div class="label">Total Keywords</div>
+                <div class="value">55</div>
+            </div>
+            <div class="budget-item">
+                <div class="label">Ad Groups</div>
+                <div class="value">5</div>
+            </div>
+        </div>
+        
+        <!-- Campaign Structure from index 3 -->
+        <div class="campaign-structure">
+            <h2 class="structure-title">Campaign Ad Groups Breakdown</h2>
+            <div class="ad-groups">
+                <div class="ad-group">
+                    <div class="ad-group-header">
+                        <div class="ad-group-name">1. Hand Embroidered Clothing</div>
+                        <div class="ad-group-budget">PKR 600/day (30%)</div>
+                    </div>
+                    <div class="ad-group-stats">
+                        <div class="stat">
+                            <div class="stat-label">Keywords</div>
+                            <div class="stat-value">15</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Avg CPC</div>
+                            <div class="stat-value">PKR 24</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Daily Clicks</div>
+                            <div class="stat-value">~25</div>
+                        </div>
+                    </div>
+                    <div class="keywords-preview">
+                        <strong>Top Keywords:</strong> hand embroidered clothes Pakistan, embroidered everyday wear, Pakistani embroidered dresses, luxury embroidered wear Pakistan
+                    </div>
+                </div>
+                
+                <div class="ad-group">
+                    <div class="ad-group-header">
+                        <div class="ad-group-name">2. Pakistani Fashion & Ethnic Wear</div>
+                        <div class="ad-group-budget">PKR 500/day (25%)</div>
+                    </div>
+                    <div class="ad-group-stats">
+                        <div class="stat">
+                            <div class="stat-label">Keywords</div>
+                            <div class="stat-value">12</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Avg CPC</div>
+                            <div class="stat-value">PKR 26</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Daily Clicks</div>
+                            <div class="stat-value">~19</div>
+                        </div>
+                    </div>
+                    <div class="keywords-preview">
+                        <strong>Top Keywords:</strong> Pakistani ethnic wear online, elegant Pakistani dresses, Pakistani designer wear, contemporary Pakistani clothing
+                    </div>
+                </div>
+                
+                <div class="ad-group">
+                    <div class="ad-group-header">
+                        <div class="ad-group-name">3. Regards Brand (Branded Search)</div>
+                        <div class="ad-group-budget">PKR 400/day (20%)</div>
+                    </div>
+                    <div class="ad-group-stats">
+                        <div class="stat">
+                            <div class="stat-label">Keywords</div>
+                            <div class="stat-value">8</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Avg CPC</div>
+                            <div class="stat-value">PKR 16</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Daily Clicks</div>
+                            <div class="stat-value">~25</div>
+                        </div>
+                    </div>
+                    <div class="keywords-preview">
+                        <strong>Top Keywords:</strong> [regards brand], [regards brand pakistan], regards embroidered clothing, regards brand online
+                    </div>
+                </div>
+                
+                <div class="ad-group">
+                    <div class="ad-group-header">
+                        <div class="ad-group-name">4. Competitor & Alternative Keywords</div>
+                        <div class="ad-group-budget">PKR 300/day (15%)</div>
+                    </div>
+                    <div class="ad-group-stats">
+                        <div class="stat">
+                            <div class="stat-label">Keywords</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Avg CPC</div>
+                            <div class="stat-value">PKR 30</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Daily Clicks</div>
+                            <div class="stat-value">~10</div>
+                        </div>
+                    </div>
+                    <div class="keywords-preview">
+                        <strong>Top Keywords:</strong> premium fashion brands Pakistan, boutique clothing Pakistan, artisan clothing Pakistan, sustainable fashion Pakistan
+                    </div>
+                </div>
+                
+                <div class="ad-group">
+                    <div class="ad-group-header">
+                        <div class="ad-group-name">5. Purchase Intent Keywords</div>
+                        <div class="ad-group-budget">PKR 200/day (10%)</div>
+                    </div>
+                    <div class="ad-group-stats">
+                        <div class="stat">
+                            <div class="stat-label">Keywords</div>
+                            <div class="stat-value">10</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Avg CPC</div>
+                            <div class="stat-value">PKR 29</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Daily Clicks</div>
+                            <div class="stat-value">~7</div>
+                        </div>
+                    </div>
+                    <div class="keywords-preview">
+                        <strong>Top Keywords:</strong> buy embroidered clothes online Pakistan, order Pakistani dresses online, shop Pakistani fashion
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Legend from index 3 -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color color-exact"></div>
+                <span>Exact Match</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color color-phrase"></div>
+                <span>Phrase Match</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color color-broad"></div>
+                <span>Broad Match</span>
+            </div>
+        </div>
+        
+        <!-- KPI Grid from index 4 -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Impressions</div>
+                <div class="kpi-value">50,000+</div>
+                <div class="kpi-subvalue">Target: Month 1</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Clicks</div>
+                <div class="kpi-value">1,500+</div>
+                <div class="kpi-subvalue">3% CTR Target</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Conversions</div>
+                <div class="kpi-value">30-50</div>
+                <div class="kpi-subvalue">2-3% Conv. Rate</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Avg CPC</div>
+                <div class="kpi-value">PKR 25-35</div>
+                <div class="kpi-subvalue">Cost Per Click</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">CPA</div>
+                <div class="kpi-value">PKR 600-800</div>
+                <div class="kpi-subvalue">Cost Per Acquisition</div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">ROAS</div>
+                <div class="kpi-value">250-300%</div>
+                <div class="kpi-subvalue">Return on Ad Spend</div>
+            </div>
+        </div>
+        
+        <!-- Ad Group Performance Distribution from index 4 -->
+        <div class="performance-section">
+            <h2 class="section-title">Ad Group Performance Distribution</h2>
+            <div class="chart-container">
+                <div class="progress-bars">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Hand Embroidered Clothing</span>
+                            <span class="progress-value">30% (PKR 600/day)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Pakistani Fashion & Ethnic Wear</span>
+                            <span class="progress-value">25% (PKR 500/day)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Regards Brand (Branded Search)</span>
+                            <span class="progress-value">20% (PKR 400/day)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Competitor & Alternative Keywords</span>
+                            <span class="progress-value">15% (PKR 300/day)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Purchase Intent Keywords</span>
+                            <span class="progress-value">10% (PKR 200/day)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quality Score & Campaign Health from index 4 -->
+        <div class="performance-section">
+            <h2 class="section-title">Quality Score & Campaign Health</h2>
+            <div class="targets-grid">
+                <div class="target-card">
+                    <div class="target-header">
+                        <div class="target-icon">📈</div>
+                        <span>Quality Metrics</span>
+                    </div>
+                    <div class="target-stats">
+                        <div class="target-stat">
+                            <span class="stat-label">Target Quality Score</span>
+                            <span class="stat-value">7-10</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Expected CTR</span>
+                            <span class="stat-value">Above Avg</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Ad Relevance</span>
+                            <span class="stat-value">Above Avg</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Landing Page Exp.</span>
+                            <span class="stat-value">Above Avg</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <div class="target-header">
+                        <div class="target-icon">💰</div>
+                        <span>Budget Efficiency</span>
+                    </div>
+                    <div class="target-stats">
+                        <div class="target-stat">
+                            <span class="stat-label">Daily Budget</span>
+                            <span class="stat-value">PKR 2,000</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Monthly Budget</span>
+                            <span class="stat-value">PKR 60,000</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Bidding Strategy</span>
+                            <span class="stat-value">Max Clicks</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Budget Pacing</span>
+                            <span class="stat-value">Even</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <div class="target-header">
+                        <div class="target-icon">🎯</div>
+                        <span>Targeting Reach</span>
+                    </div>
+                    <div class="target-stats">
+                        <div class="target-stat">
+                            <span class="stat-label">Total Keywords</span>
+                            <span class="stat-value">55</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Geographic Target</span>
+                            <span class="stat-value">Pakistan</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Age Range</span>
+                            <span class="stat-value">18-45</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Impression Share</span>
+                            <span class="stat-value">60%+ (Brand)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="target-card">
+                    <div class="target-header">
+                        <div class="target-icon">✅</div>
+                        <span>Conversion Goals</span>
+                    </div>
+                    <div class="target-stats">
+                        <div class="target-stat">
+                            <span class="stat-label">Primary Goal</span>
+                            <span class="stat-value">Purchases</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Conversion Rate</span>
+                            <span class="stat-value">2-3%</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Monthly Conversions</span>
+                            <span class="stat-value">30-50</span>
+                        </div>
+                        <div class="target-stat">
+                            <span class="stat-label">Target ROAS</span>
+                            <span class="stat-value">250-300%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Optimization Timeline from index 4 -->
+        <div class="performance-section">
+            <h2 class="section-title">Optimization Timeline</h2>
+            <div class="optimization-timeline">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">📅 Daily (First Month)</div>
+                        <div class="timeline-desc">Monitor campaign performance, check for errors, pause underperforming keywords with Quality Score below 3, add negative keywords from search term reports</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">📊 Weekly Review</div>
+                        <div class="timeline-desc">Adjust bids based on performance data, analyze search terms for new keyword opportunities, test new ad copy variations, review conversion data and adjust targeting</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">🔄 Bi-Weekly Testing</div>
+                        <div class="timeline-desc">Refresh ad copy with new headlines and descriptions, test different match types, experiment with bid adjustments by device and time, analyze competitor activity</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">📈 Monthly Deep Dive</div>
+                        <div class="timeline-desc">Comprehensive performance review, reallocate budget between ad groups, update landing pages based on data, plan next month's optimization strategy, consider expanding to new keywords or ad groups</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer from index 4 -->
+        <div class="footer">
+            <p><strong>Campaign Created:</strong> January 5, 2026 | <strong>Brand:</strong> Regards Brand (@regards_brand)</p>
+            <p style="margin-top: 10px; font-size: 12px;">Mock campaign for educational purposes - Digital Marketing Course Final Assignment</p>
+        </div>
+    </div>
+</body>
+</html>
